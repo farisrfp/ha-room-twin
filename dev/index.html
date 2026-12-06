@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room Twin Preview</title>
+  <style>
+    body { font: 16px system-ui; color: #263238; background: #eceff1; max-width: 900px; margin: 24px auto; padding: 0 12px; }
+    body.dark { color: #eee; background: #202124; --primary-text-color: #eee; --card-background-color: #303134; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    button { font: inherit; padding: 8px; }
+    #preview { width: 100%; max-width: 600px; resize: horizontal; overflow: auto; min-width: 240px; }
+  </style>
+</head>
+<body>
+  <h1>Room Twin Preview</h1>
+  <p>Mock data only. Drag the preview's resize handle to test card width.</p>
+  <div class="controls">
+    <button id="light">Toggle Light</button>
+    <button id="door">Toggle Door</button>
+    <button id="unavailable">Toggle Availability</button>
+    <button id="theme">Toggle Theme</button>
+  </div>
+  <div id="preview"><room-twin-card></room-twin-card></div>
+  <p id="selection" role="status"></p>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

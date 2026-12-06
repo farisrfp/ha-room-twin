@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+ha-card {
+  display: block;
+  padding: 12px;
+  color: var(--primary-text-color, #263238);
+  background: var(--ha-card-background, var(--card-background-color, #fff));
+  border-radius: var(--ha-card-border-radius, 12px);
+}
+
+.scene {
+  min-width: 0;
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.status:not(:empty) {
+  padding: 8px;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.labels button {
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--divider-color, #9ca3af);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.bound_object {
+  cursor: pointer;
+}
+
+.bound_object:focus-visible, .labels button:focus-visible {
+  outline: 2px solid var(--primary-color, #0288d1);
+  outline-offset: 2px;
+}
+
+.bound_object[data-state="on"] .device_surface {
+  fill: #f8c84f;
+}
+
+.bound_object[data-state="open"] .device_surface {
+  fill: #58b7e8;
+}
+
+.bound_object[data-state="unavailable"] {
+  opacity: 0.45;
+}
+
+.bound_object[aria-disabled="true"], .labels button:disabled {
+  cursor: default;
+}

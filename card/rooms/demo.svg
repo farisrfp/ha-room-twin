@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <title>Generic isometric demo room</title>
+  <g id="room_shell">
+    <polygon points="16,152 150,78 304,158 170,232" fill="#d5c7b5" stroke="#8d8377"/>
+    <polygon points="16,152 150,78 150,16 16,90" fill="#d4dce2"/>
+    <polygon points="150,78 304,158 304,96 150,16" fill="#edf0f3"/>
+  </g>
+  <g id="bed">
+    <polygon points="74,147 127,118 207,160 154,189" fill="#9babc1"/>
+    <polygon points="74,147 154,189 154,205 74,163" fill="#7c8da3"/>
+    <polygon points="154,189 207,160 207,176 154,205" fill="#687a90"/>
+    <polygon points="81,144 127,119 153,133 107,158" fill="#f4f6f8"/>
+  </g>
+  <g id="door">
+    <polygon class="device_surface" points="31,85 80,58 80,117 31,144" fill="#9b8069" stroke="#635849"/>
+    <circle cx="72" cy="104" r="3" fill="#e9e0d7"/>
+  </g>
+  <g id="main_light">
+    <ellipse class="device_surface" cx="178" cy="68" rx="25" ry="12" fill="#b7c0ca" stroke="#64748b"/>
+    <ellipse cx="178" cy="68" rx="10" ry="5" fill="#f8fafc"/>
+  </g>
+</svg>

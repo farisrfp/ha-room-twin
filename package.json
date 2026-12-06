@@ -1,0 +1,10 @@
+{
+  "name": "ha-room-twin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --check card/room-twin-card.js && node --check card/room-model.js && node --check dev/preview.js && node --test"
+  }
+}

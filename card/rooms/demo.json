@@ -1,0 +1,7 @@
+{
+  "svg": "demo.svg",
+  "bindings": [
+    { "object_id": "main_light", "entity_id": "light.example", "label": "Main Light", "kind": "light" },
+    { "object_id": "door", "entity_id": "binary_sensor.example", "label": "Door", "kind": "door" }
+  ]
+}

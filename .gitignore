@@ -1,0 +1,11 @@
+# Local Data and Secrets
+.env
+.env.*
+*.pem
+*.key
+card/rooms/private-*
+local/
+node_modules/
+coverage/
+.DS_Store
+Thumbs.db
