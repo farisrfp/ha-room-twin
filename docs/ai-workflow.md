@@ -7,10 +7,12 @@ flowchart LR
     A[Requirement] --> B[Plan + Criteria]
     B --> C[Small Diff]
     C --> D[Tests + Preview]
-    D --> E{Human Review}
+    D --> E{Review Passed?}
     E -->|Revise| C
-    E -->|Accept| F[Merge]
-    F --> G[Explicit HA Install]
+    E -->|Yes| F[Commit + Push main]
+    F --> G{CI Passed?}
+    G -->|No| C
+    G -->|Yes| H[Explicit HA Install]
 ```
 
 Start a new agent session from the repository root. Ask it to read AGENTS.md and the relevant docs. Keep context in code, issues and accepted docs rather than chat history. Ask for evidence, not confidence.
@@ -23,8 +25,8 @@ The reusable procedures live in `.agents/skills/<name>/SKILL.md`, following the 
 | --- | --- |
 | [grill](../.agents/skills/grill/SKILL.md) | Use grill. I want a more compact room card. |
 | [implement-change](../.agents/skills/implement-change/SKILL.md) | Use implement-change for the approved compact layout. |
-| [review-change](../.agents/skills/review-change/SKILL.md) | Use review-change on this branch against main. |
-| [submit-pr](../.agents/skills/submit-pr/SKILL.md) | Use submit-pr. Commit, push, and open a PR; do not merge. |
+| [review-change](../.agents/skills/review-change/SKILL.md) | Use review-change on the current uncommitted diff. |
+| [commit-push](../.agents/skills/commit-push/SKILL.md) | Use commit-push. Commit and push the reviewed change to main. |
 
 The skills are independent and load on demand. A small, clear task does not require a full grilling session. Use [ADRs](adr/README.md) for significant architectural choices, not as a log of routine work.
 
@@ -34,9 +36,9 @@ For Figma handoff, follow the [SVG design contract](design.md). Provide actual r
 
 - Specify observable behavior and what must not change. Make one coherent change at a time; use issues for durable requirements and long tasks.
 - Test behavior and failure cases, not implementation details. Never mark a task done from screenshots or tests alone when live integration has not been checked.
-- Review generated changes independently; maintain a clean branch and keep only necessary code and documentation. Record actual failures and remaining debt in the issue/PR, not a redundant progress diary.
+- Review generated changes independently; keep changes focused and keep only necessary code and documentation. Record actual failures and remaining debt in the issue or commit message, not a redundant progress diary.
 - Add enforcement for recurring failures before adding more instructions. Do not introduce agent frameworks, elaborate planning folders, or multi-agent loops without evidence they solve a real problem.
-- Treat PR/CI as gates, not proof of correctness. Manual device/browser verification is still required.
+- Treat pre-push checks and CI as gates, not proof of correctness. Manual device/browser verification is still required.
 
 ## Research
 

@@ -17,7 +17,7 @@
 - Keep static SVG geometry separate from entity bindings and UI. Use only local reviewed assets; never insert untrusted HTML or execute remote scripts.
 - Keep responsive behavior based on actual card dimensions. Preserve theme compatibility, keyboard access, and meaningful unavailable states.
 - Native More Info is the default interaction. Never call real device actions during development or tests.
-- Do not add dependencies, expand architecture, touch configuration.yaml, deploy, or merge unless explicitly requested. Do not publish personal floorplans, photos, credentials, actual entity IDs or private URLs.
+- Do not add dependencies, expand architecture, touch configuration.yaml, deploy, or change Git history unless explicitly requested. Do not publish personal floorplans, photos, credentials, actual entity IDs or private URLs.
 
 ## Verify and Finish
 
@@ -25,7 +25,7 @@
 - For visual changes run the local preview and check the relevant cases in [acceptance criteria](docs/acceptance.md); record any untested case.
 - Review the diff for scope, edge cases, duplicated logic, private data and maintainability.
 - Update only affected docs. Do not claim features are implemented or tests passed without evidence.
-- Work on a short-lived branch; use focused commits. Open a PR with behavior, rationale, test results, known limitations and screenshots for visual changes. Human approval before merge and live deployment.
+- Work directly on `main`. Review the intended diff and run checks before each focused commit. Push only when requested; no feature branches or pull requests by default. Never force-push, overwrite unrelated work, or automatically deploy. Obtain approval for live deployment.
 - Report changed files, verification commands/results and remaining blockers. Never fabricate progress.
 
-Use the project skills in `.agents/skills/` when applicable: `grill`, `implement-change`, `review-change`, and `submit-pr`. See [AI workflow](docs/ai-workflow.md) for invocation examples.
+Use the project skills in `.agents/skills/` when applicable: `grill`, `implement-change`, `review-change`, and `commit-push`. See [AI workflow](docs/ai-workflow.md) for invocation examples.

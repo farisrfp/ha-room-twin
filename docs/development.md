@@ -7,7 +7,8 @@ Use Node.js 24+ and Python 3. No dependency installation, compiler or Docker.
 ```sh
 git clone git@github.com:farisrfp/ha-room-twin.git
 cd ha-room-twin
-git switch -c feat/room-scene
+git switch main
+git pull --ff-only origin main
 npm test
 python -m http.server 8000 --bind 127.0.0.1
 ```
@@ -23,10 +24,10 @@ npm test
 git add card/ docs/ tests/
 git diff --cached
 git commit -m "feat: update room scene"
-git push -u origin feat/room-scene
+git push origin main
 ```
 
-Stage only intended paths; the example paths are illustrative. Open a PR on GitHub, review the diff and checks, and merge after human approval. Fetch main before a new task. Do not force-push or commit private assets. If CI is unavailable, record local evidence and do not claim CI passed.
+Work directly on `main`; no feature branches or pull requests are required. Before editing, check status and synchronize with `git pull --ff-only origin main` when the working tree is clean. Stage only intended paths; the examples are illustrative. Review and test before committing and pushing. If main diverges, stop and reconcile deliberately; never force-push. CI runs on pushes to main. Do not deploy until the target commit's checks pass and the owner approves installation. If CI is unavailable, record local evidence and do not claim CI passed. To undo a published change, use `git revert <commit>` and run checks again.
 
 ## Install or Update HA
 

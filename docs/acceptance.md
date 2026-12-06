@@ -16,4 +16,4 @@ These are release gates, not a claim that the starter has passed browser testing
 | Performance | No interval polling, no continuous animation, no unnecessary asset re-fetch on state changes |
 | Privacy | Inspect staged files; no personal floorplan, actual entity IDs, tokens or private URLs |
 
-For a visual change attach before/after screenshots and describe tested dimensions. For HA installation report the release path, resource URL, browser/device tested, and rollback path. If any gate is untested, explicitly record it in the PR rather than marking it passed.
+For a visual change capture before/after screenshots locally and describe tested dimensions. For HA installation report the release path, resource URL, browser/device tested, and rollback path. If any gate is untested, explicitly record it in the agent's verification report or commit message rather than marking it passed.
