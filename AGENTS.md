@@ -5,6 +5,7 @@
 - Read [README](README.md), [architecture](docs/architecture.md), and the document relevant to the task.
 - Read git status, recent commits, and existing code before editing. Preserve unrelated work.
 - This is a native Home Assistant custom card: fixed 2.5D SVG, JavaScript ES modules, CSS and JSON. No 3D engine, framework, runtime dependency, build step, backend, polling or iframe.
+- Read the [ADR index](docs/adr/README.md) for relevant accepted decisions; propose and obtain approval for a superseding ADR before changing architecture.
 - Use [design contract](docs/design.md) for Figma and SVG changes, [development guide](docs/development.md) for installation, and [acceptance criteria](docs/acceptance.md) for verification.
 
 ## Working Rules
@@ -27,4 +28,4 @@
 - Work on a short-lived branch; use focused commits. Open a PR with behavior, rationale, test results, known limitations and screenshots for visual changes. Human approval before merge and live deployment.
 - Report changed files, verification commands/results and remaining blockers. Never fabricate progress.
 
-See [AI workflow](docs/ai-workflow.md) for prompting and review examples.
+Use the project skills in `.agents/skills/` when applicable: `grill`, `implement-change`, `review-change`, and `submit-pr`. See [AI workflow](docs/ai-workflow.md) for invocation examples.

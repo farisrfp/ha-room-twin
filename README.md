@@ -44,7 +44,7 @@ Replace the example IDs with actual entities. Select an object to open its nativ
 
 ## Documentation
 
-- [Architecture](docs/architecture.md)
+- [Architecture](docs/architecture.md) · [Decisions (ADRs)](docs/adr/README.md)
 - [SVG design contract](docs/design.md)
 - [Development and deployment](docs/development.md)
 - [AI development workflow](docs/ai-workflow.md)

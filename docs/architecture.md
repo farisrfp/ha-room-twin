@@ -28,10 +28,9 @@ Home Assistant provides `setConfig(config)` and the `hass` property. The card lo
 
 The browser handles layout and rendering. HA only serves static files. Missing data is unavailable, not zero or off. The demo supports light, door, sensor and generic device states; actual entities must be verified for each installation.
 
-## Decision Record
+## Architecture Decisions
 
-- **2026-12-06:** fixed isometric SVG over Three.js: monitoring/control does not require movable geometry. Vanilla ES modules over a bundler: no runtime dependencies or compile step. Revisit only after measured requirements.
-- **2026-12-06:** source repository and deployment files are separate; releases are copied into HA static storage. Keep private assets out of Git and do not edit production files without reconciling the source.
+See the [ADR index](adr/README.md) for accepted decisions, alternatives, and reconsideration conditions.
 
 ## References
 

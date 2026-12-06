@@ -15,23 +15,20 @@ flowchart LR
 
 Start a new agent session from the repository root. Ask it to read AGENTS.md and the relevant docs. Keep context in code, issues and accepted docs rather than chat history. Ask for evidence, not confidence.
 
-## Example Prompts
+## Project Skills
 
-**Plan / grill**
+The reusable procedures live in `.agents/skills/<name>/SKILL.md`, following the [Agent Skills specification](https://agentskills.io/specification). OpenCode discovers project skills there; start it from the repository root. Ask by skill name (or use `@skill-id` in OpenCode versions that support that syntax). If discovery is unavailable, explicitly ask the agent to read the corresponding SKILL.md.
 
-> Read AGENTS.md and docs/design.md. Inspect current code. I want a compact isometric room with readable live states. Challenge my assumptions, identify missing dimensions and entity mappings, and propose a minimal implementation with acceptance criteria. Do not edit yet.
+| Skill | Example request |
+| --- | --- |
+| [grill](../.agents/skills/grill/SKILL.md) | Use grill. I want a more compact room card. |
+| [implement-change](../.agents/skills/implement-change/SKILL.md) | Use implement-change for the approved compact layout. |
+| [review-change](../.agents/skills/review-change/SKILL.md) | Use review-change on this branch against main. |
+| [submit-pr](../.agents/skills/submit-pr/SKILL.md) | Use submit-pr. Commit, push, and open a PR; do not merge. |
 
-**Implementation**
+The skills are independent and load on demand. A small, clear task does not require a full grilling session. Use [ADRs](adr/README.md) for significant architectural choices, not as a log of routine work.
 
-> Implement the approved change on a feature branch. Use existing primitives, keep SVG IDs stable, and preserve the native More Info interaction. Add focused regression tests, run npm test, and preview the changed states. Do not add dependencies or deploy. Show diff summary, test evidence and limitations.
-
-**Review (new session)**
-
-> Review the branch against main and AGENTS.md. Find concrete defects, unsafe SVG handling, false state assumptions, mobile/accessibility issues, unnecessary abstractions and missing tests. Cite file/line and severity. Do not rewrite unrelated code or claim unrun checks passed.
-
-**Figma handoff**
-
-> Follow docs/design.md. Produce editable isometric vectors, separate semantic groups and responsive UI. Use real room references; identify unknowns. Export sanitized SVG and provide a mapping of group IDs, entities, states and expected behavior.
+For Figma handoff, follow the [SVG design contract](design.md). Provide actual room references, editable vector groups, and verified entity bindings; mark unknowns as placeholders.
 
 ## Anti-Slop Rules
 
