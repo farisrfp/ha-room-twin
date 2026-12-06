@@ -14,7 +14,10 @@ function parse_scene(source) {
   for (const node of [root, ...root.querySelectorAll("*")]) {
     if (node.namespaceURI !== svg_ns || !tags.has(node.localName)) throw new Error("Unsupported SVG element");
     for (const attr of node.attributes) {
-      if (!attrs.has(attr.name) || /url\s*\(|javascript:|data:/i.test(attr.value)) throw new Error("Unsupported SVG attribute: " + attr.name);
+      if (!attrs.has(attr.name) || /url\s*\(|javascript:|data:|\\/i.test(attr.value)) throw new Error("Unsupported SVG attribute: " + attr.name);
+      if (["fill", "stroke"].includes(attr.name) && !/^(?:#[0-9a-f]{3,8}|[a-z]+|rgba?\([\d.,%\s]+\)|hsla?\([\d.,%\s]+\))$/i.test(attr.value)) {
+        throw new Error("Unsupported SVG paint");
+      }
     }
     if (node.id && seen.has(node.id)) throw new Error("Duplicate SVG ID: " + node.id);
     if (node.id) seen.add(node.id);

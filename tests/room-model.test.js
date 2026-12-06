@@ -12,7 +12,7 @@ test("accepts a local room name and entity overrides", () => {
 });
 
 test("rejects invalid room names and entity overrides", () => {
-  for (const room of ["../secret", "https://example.com", ""]) assert.throws(() => validate_config({ room }));
+  for (const room of ["../secret", "https://example.com", "", 123, ["demo"], null]) assert.throws(() => validate_config({ room }));
   assert.throws(() => validate_config({ room: "demo", entities: { main_light: "not_an_entity" } }));
   assert.throws(() => validate_config({ room: "demo", entities: [] }));
 });

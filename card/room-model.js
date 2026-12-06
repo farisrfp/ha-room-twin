@@ -4,7 +4,7 @@ const room_pattern = /^[a-z0-9][a-z0-9_-]*$/;
 const kinds = new Set(["light", "door", "sensor", "device"]);
 
 export function validate_config(config) {
-  if (!config || !room_pattern.test(config.room ?? "")) {
+  if (!config || typeof config.room !== "string" || !room_pattern.test(config.room)) {
     throw new Error("A valid room name is required");
   }
   const entities = config.entities ?? {};
